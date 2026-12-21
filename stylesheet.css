@@ -536,12 +536,19 @@ html:not(.js) .tab-nav { display: none; }
 }
 
 /* ─── Projects: hairline list ────────────────────────────────────────────── */
-/* Ranked by weight, not date: a small preview, the name, and what it is. Rows are separated by hairlines only. */
+/* Ranked by weight, not date: a small preview, the name, and what it is.
+   The list sits on one smooth sheet above the grained page, like the home
+   card but in plain grey hairline (the coral frame stays the intro's alone). */
 .projects {
   list-style: none;
+  box-sizing: border-box;
   max-width: 744px;
-  margin: 0;
-  padding: 0 1.5%;
+  margin: 0 1.5%;
+  margin: 0 round(1.5%, 1px);
+  padding: 0.4em 1.5em;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 .project-row {
   display: grid;
@@ -551,7 +558,7 @@ html:not(.js) .tab-nav { display: none; }
   padding: 1.1em 0;
   border-bottom: 1px solid var(--border);
 }
-.project-row:first-child { border-top: 1px solid var(--border); }
+.project-row:last-child { border-bottom: 0; }
 .project-row .project-title { margin: 0; }
 /* The preview is a block image link: the border is its hover cue, not the
    text-link squiggle */
@@ -835,7 +842,8 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
 .blog-figure .dg-edge      { fill: var(--muted); font: 400 13px 'Lato', Verdana, sans-serif; }
 
 @media (max-width: 600px) {
-  .project-row { grid-template-columns: 88px minmax(0, 1fr); gap: 0 1em; }
+  .projects { padding: 0.2em 1em; }
+  .project-row { grid-template-columns: 80px minmax(0, 1fr); gap: 0 1em; }
   /* Stack the shared listing grid: date becomes a small muted line above the
      title instead of squeezing descriptions into a narrow right column. */
   .cool-entry, .blog-entry {
