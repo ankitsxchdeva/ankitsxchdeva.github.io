@@ -49,6 +49,9 @@
   /* The second ink: warm coral against the indigo/lavender family. Editorial
      only (separators, card frame) — links stay indigo. */
   --accent: #bf5a4a;
+  /* Paper grain: static noise in the fg ink, one 180px tile */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.27 0 0 0 0 0.33 0 0 0 0.5 -0.21'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --card-glow: 0 0 16px color-mix(in srgb, var(--accent) 16%, transparent);
   /* Quiet Workshop tokens: the one motion clock, and the dimming ladder's
      third rung (fg -> muted -> muted at --dim) */
   --t: 150ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -65,11 +68,14 @@
     --muted: #8e8aab;
     --border: #413F54;
     --accent: #de9180;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.89 0 0 0 0 0.96 0 0 0 0.36 -0.155'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    --card-glow: 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent);
   }
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
-html, body { background: var(--bg); color: var(--fg); }
+html { background: var(--grain) var(--bg); color: var(--fg); }
+body { background: none; color: var(--fg); }
 
 /* Skip-to-content link: hidden until keyboard-focused */
 .skip-link {
@@ -114,7 +120,7 @@ p { margin: 0 0 1em 0; }
 
 /* One quiet card around the whole intro: the hairline starts grey and the
    coral ink sweeps around it clockwise once, at an even pace, then stays
-   lit. No shadow; depth from the border. */
+   lit, with a faint halo in the same ink fading in once the sweep closes. */
 @property --card-sweep {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -125,11 +131,18 @@ p { margin: 0 0 1em 0; }
   border-radius: 8px;
   padding: 1.75em;
   background:
+    var(--grain) padding-box,
     linear-gradient(var(--bg), var(--bg)) padding-box,
     conic-gradient(from -90deg,
       var(--accent) var(--card-sweep),
       var(--border) var(--card-sweep)) border-box;
-  animation: card-sweep 0.7s linear forwards;
+  box-shadow: var(--card-glow);
+  animation:
+    card-sweep 0.7s linear forwards,
+    card-glow var(--t-entrance) ease-out 0.7s backwards;
+}
+@keyframes card-glow {
+  from { box-shadow: 0 0 0 transparent; }
 }
 @keyframes card-sweep {
   from { --card-sweep: 0deg; }
@@ -223,23 +236,18 @@ body { animation: fadeIn var(--t-entrance) ease; }
   margin: 0;
 }
 
-/* Quiet anchor for the one conversion action: breathing room only, no CTA
-   button (explicit non-goal), color still carries the link. One line:
-   "contact me:", the email, and its copy hint to the right. */
-.contact-block {
-  margin-top: 1.5em;
-}
-.contact-row {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-}
-/* Bump contact link tap targets to clear WCAG 2.5.8 AA (24×24) */
-.contact-row a {
+/* Bump contact-line link tap targets to clear WCAG 2.5.8 AA (24×24) */
+.contact-line a {
   display: inline-block;
   padding: 0.2em 0;
 }
-.contact-label { color: var(--muted); }
+
+/* Quiet anchor for the one conversion action: breathing room only, no CTA
+   button (explicit non-goal), color still carries the links. */
+.contact-line {
+  margin-top: 1.75em;
+  margin-bottom: 0;
+}
 
 /* Decorative separators (the // and ·) wear the second ink */
 .sep { color: var(--accent); }
@@ -285,19 +293,52 @@ body { animation: fadeIn var(--t-entrance) ease; }
   text-align: right;
 }
 
+/* The contact slashes start in the link purple and take the coral ink one
+   slash at a time, left to right, once the card border finishes lighting up
+   (~0.7s) */
+.contact-line .sep span {
+  color: var(--link);
+  animation: sep-ink 0.22s ease-out forwards;
+}
+.contact-line .sep:nth-of-type(1) span:nth-child(1) { animation-delay: 0.75s; }
+.contact-line .sep:nth-of-type(1) span:nth-child(2) { animation-delay: 0.83s; }
+.contact-line .sep:nth-of-type(2) span:nth-child(1) { animation-delay: 0.91s; }
+.contact-line .sep:nth-of-type(2) span:nth-child(2) { animation-delay: 0.99s; }
+.contact-line .sep:nth-of-type(3) span:nth-child(1) { animation-delay: 1.07s; }
+.contact-line .sep:nth-of-type(3) span:nth-child(2) { animation-delay: 1.15s; }
+@keyframes sep-ink {
+  to { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-line .sep span {
+    animation: none;
+    color: var(--accent);
+  }
+}
+
 /* Once the intro has played through, pin every finished state so switching
    tabs (display:none resets CSS animations) never replays the choreography */
 .intro-done .home-card { animation: none; --card-sweep: 360deg; }
+.intro-done .contact-line .sep span { animation: none; color: var(--accent); }
+
+/* Muted-meta-tier hint after a link (e.g. "resume pdf") */
+.link-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 0.15em;
+}
+a:hover .link-hint,
+a:focus .link-hint {
+  color: inherit;
+}
 
 /* The email "copy" affordance is a real button (the link stays a mailto);
-   styled to the same muted hint tier, just right of the email. min-height
-   keeps the tap target at 24px. */
+   styled to the same muted hint tier */
 .copy-btn {
   background: none;
   border: 0;
-  padding: 0 0.15em;
-  margin-left: 0.3em;
-  min-height: 24px;
+  padding: 0.2em 0.15em;
+  margin-left: 0.15em;
   font-family: inherit;
   font-size: 11px;
   color: var(--muted);
@@ -351,6 +392,22 @@ body { animation: fadeIn var(--t-entrance) ease; }
 .tab-nav a.active::after { transform: scaleX(1); }
 .tab-nav a.active { color: var(--fg); }
 
+/* Whole-pixel alignment for the home card: its 1px frame must land on whole
+   pixels on all four sides, or scaled displays blur some edges paler than
+   others and the one coral reads as two. Browsers without round() keep the
+   unrounded values above. */
+.main-wrapper { margin-left: round(down, max(0px, (100% - 960px) / 2), 1px); }
+.bio-cell { padding: 0 round(1.5%, 1px); }
+.tab-nav {
+  padding: round(1.5%, 1px) round(1.5%, 1px) 0;
+  margin-bottom: round(1.75em, 1px);
+}
+.home-card { padding: round(1.75em, 1px); }
+.home-card .name { line-height: round(1.2em, 1px); }
+.tab-nav a,
+.home-card p { line-height: round(1.65em, 1px); }
+.home-card .contact-line { margin-top: round(1.75em, 1px); }
+
 /* Placeholder tabs: not links, no hover, no shortcut badge. A visible "soon"
    affix explains them to every input mode (no hover-only tooltip). */
 .tab-dead {
@@ -368,22 +425,6 @@ body { animation: fadeIn var(--t-entrance) ease; }
   margin-left: 1px;
   white-space: nowrap;
 }
-
-/* Keyboard shortcut badges */
-.tab-key {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10px;
-  color: var(--fg);
-  opacity: 0.75;
-  border: 1px solid var(--fg);
-  border-radius: 2px;
-  padding: 0 2px;
-  vertical-align: super;
-  line-height: 1;
-  transition: opacity var(--t);
-}
-.tab-nav a:hover .tab-key,
-.tab-nav a.active .tab-key { opacity: 1; }
 
 /* ─── Keyboard shortcut legend (? to toggle) ─────────────────────────────── */
 .kbd-legend {
@@ -426,17 +467,17 @@ body { animation: fadeIn var(--t-entrance) ease; }
 }
 @media (max-width: 600px) {
   .kbd-legend { display: none !important; }
-  .tab-key { display: none; }
+  /* "copy" is the desktop clipboard affordance; mobile taps the native mailto */
+  .copy-btn { display: none; }
 }
 
 /* ─── Tab panels ─────────────────────────────────────────────────────────── */
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 /* No-JS fallback: keep the bio (the conversion content) visible without JS.
-   The tab nav dead-ends without JS, so hide it (and the kbd badges) too. */
+   The tab nav dead-ends without JS, so hide it too. */
 html:not(.js) #tab-home { display: block; }
-html:not(.js) .tab-nav,
-html:not(.js) .tab-key { display: none; }
+html:not(.js) .tab-nav { display: none; }
 @keyframes panelIn {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -845,6 +886,7 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
 @media print {
   :root {
     --bg: #fff;
+    --grain: none;
     --fg: #1a1a1a;
     --muted: #444;
     --border: #bbb;
@@ -852,6 +894,7 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
     --link-hover: #1a1a6e;
   }
   html, body { background: #fff; color: #1a1a1a; }
+  .home-card { box-shadow: none; }
   .skip-link, .tab-nav, .kbd-legend, .blog-back { display: none !important; }
   a { color: #1a1a6e; }
 }

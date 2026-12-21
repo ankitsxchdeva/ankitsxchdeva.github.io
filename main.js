@@ -325,21 +325,38 @@ console.log(
   window.addEventListener('hashchange', function () { close(); });
 })();
 
+// Resume prefetch
+(function () {
+  var link = document.querySelector('a[href*="ankitsachdeva.com/resume"]');
+  if (!link) return;
+  link.addEventListener('mouseenter', function () {
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = 'https://ankitsachdeva.com/resume/Ankit_Sachdeva_Resume.pdf';
+    document.head.appendChild(l);
+  }, { once: true });
+})();
+
 // Intro choreography plays once: pin every end state via a class so switching
-// tabs (display:none resets CSS animations) never replays the sweep. The stamp
-// lands when the card's border sweep finishes, or immediately if the visitor
-// leaves the home tab mid-intro (the animation cancels), so early bouncers
+// tabs (display:none resets CSS animations) never replays the sequence. The
+// stamp lands when the last slash finishes — or immediately if the visitor
+// leaves the home tab mid-intro (the animations cancel), so early bouncers
 // come back to the finished state rather than a replay.
 (function () {
-  if (!document.querySelector('.home-card')) return;
+  var slashes = document.querySelectorAll('.contact-line .sep span');
+  var last = slashes[slashes.length - 1];
+  if (!last) return;
   function stamp() {
     document.documentElement.classList.add('intro-done');
-    document.removeEventListener('animationend', onAnim);
-    document.removeEventListener('animationcancel', onAnim);
+    document.removeEventListener('animationend', onEnd);
+    document.removeEventListener('animationcancel', onCancel);
   }
-  function onAnim(e) {
-    if (e.animationName === 'card-sweep') stamp();
+  function onEnd(e) {
+    if (e.animationName === 'sep-ink' && e.target === last) stamp();
   }
-  document.addEventListener('animationend', onAnim);
-  document.addEventListener('animationcancel', onAnim);
+  function onCancel(e) {
+    if (e.animationName === 'card-sweep' || e.animationName === 'sep-ink') stamp();
+  }
+  document.addEventListener('animationend', onEnd);
+  document.addEventListener('animationcancel', onCancel);
 })();
