@@ -52,6 +52,8 @@
   /* Paper grain: static noise in the fg ink, one 180px tile */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.27 0 0 0 0 0.33 0 0 0 0.5 -0.21'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --card-glow: 0 0 16px color-mix(in srgb, var(--accent) 16%, transparent);
+  /* The card's surface: smooth and one tonal step above the grained page */
+  --card-bg: #faf9fd;
   /* Quiet Workshop tokens: the one motion clock, and the dimming ladder's
      third rung (fg -> muted -> muted at --dim) */
   --t: 150ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -70,6 +72,7 @@
     --accent: #de9180;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.89 0 0 0 0 0.96 0 0 0 0.36 -0.155'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     --card-glow: 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent);
+    --card-bg: #29262f;
   }
 }
 
@@ -131,8 +134,7 @@ p { margin: 0 0 1em 0; }
   border-radius: 8px;
   padding: 1.75em;
   background:
-    var(--grain) padding-box,
-    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
     conic-gradient(from -90deg,
       var(--accent) var(--card-sweep),
       var(--border) var(--card-sweep)) border-box;
@@ -151,7 +153,7 @@ p { margin: 0 0 1em 0; }
 @media (prefers-reduced-motion: reduce) {
   .home-card {
     animation: none;
-    background: none;
+    background: var(--card-bg);
     border-color: var(--accent);
   }
 }
@@ -533,62 +535,50 @@ html:not(.js) .tab-nav { display: none; }
   opacity: var(--dim);
 }
 
-/* ─── Projects: hero + grid ──────────────────────────────────────────────── */
-/* Ranked by weight, not date. The lead project takes the full 960px measure;
-   the rest sit three-up. The date drops into the meta line so it reads as a
-   fact about the project rather than the axis the page is sorted on. Cells are
-   hairline-and-gap only: no filled boxes, no shadows. */
+/* ─── Projects: hairline list ────────────────────────────────────────────── */
+/* Ranked by weight, not date: a small preview, the name, and what it is. Rows are separated by hairlines only. */
 .projects {
-  max-width: 960px;
+  list-style: none;
+  max-width: 744px;
+  margin: 0;
   padding: 0 1.5%;
 }
-.project-hero {
-  padding: 0 0 1.75em;
-  border-bottom: 1px solid var(--border);
-}
-.projects-grid {
+.project-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 152px minmax(0, 1fr);
   gap: 0 1.5em;
-}
-/* min-width:0 so long unbroken titles can't blow a column past its track */
-.project-card {
-  min-width: 0;
-  padding: 1.1em 0 1.4em;
+  align-items: start;
+  padding: 1.1em 0;
   border-bottom: 1px solid var(--border);
 }
-.project-links {
-  font-size: 13px;
-  color: var(--muted);
-  margin: -0.1em 0 1em;
-}
-.project-date { white-space: nowrap; }
-.project-thumb {
+.project-row:first-child { border-top: 1px solid var(--border); }
+.project-row .project-title { margin: 0; }
+/* The preview is a block image link: the border is its hover cue, not the
+   text-link squiggle */
+.project-peek {
   display: block;
-  margin: 0 0 1em;
+  margin-top: 0.35em;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
+  cursor: zoom-in;
   transition: border-color var(--t);
 }
-.project-thumb img { display: block; width: 100%; height: auto; }
-.project-card .project-thumb img {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-/* the squiggle underline is a text-link signal; on the block image link the
-   border takes over as the hover cue */
-a.project-thumb:hover {
+.project-peek:hover {
   background-image: none;
   padding-bottom: 0;
   border-color: var(--link-hover);
 }
-@media (prefers-reduced-motion: reduce) {
-  .project-thumb { transition: none; }
+.project-peek img { display: block; width: 100%; height: auto; }
+.project-links {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0.35em 0 0;
 }
+/* Tap targets clear WCAG 2.5.8 AA (24px) */
+.project-links a { display: inline-block; padding: 0.2em 0; }
 
-/* Screenshot lightbox: quiet paper dim, same hairline frame as the thumb,
+/* Screenshot lightbox: quiet paper dim, framed by the same hairline,
    the one motion clock. [hidden] guard because display:grid would
    otherwise override the attribute. */
 .lightbox {
@@ -625,7 +615,6 @@ a.project-thumb:hover {
 @media (prefers-reduced-motion: reduce) {
   .lightbox, .lightbox-frame { animation: none; }
 }
-a.project-thumb[data-zoom] { cursor: zoom-in; }
 
 /* Mock browser chrome: the mac trio taken down to workshop saturation, plus
    a mono URL pill, so each shot reads as a window instead of page texture. */
@@ -845,15 +834,8 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
 .blog-figure .dg-sub       { fill: var(--muted); font: 400 14px 'Lato', Verdana, sans-serif; }
 .blog-figure .dg-edge      { fill: var(--muted); font: 400 13px 'Lato', Verdana, sans-serif; }
 
-/* Two-up once a third screenshot column stops being legible. */
-@media (max-width: 900px) {
-  .projects-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 600px) {
-  /* Single column: the grid degrades to the stacked index it came from. */
-  .projects-grid { grid-template-columns: 1fr; gap: 0; }
-  .project-hero { padding-bottom: 1.4em; }
+  .project-row { grid-template-columns: 88px minmax(0, 1fr); gap: 0 1em; }
   /* Stack the shared listing grid: date becomes a small muted line above the
      title instead of squeezing descriptions into a narrow right column. */
   .cool-entry, .blog-entry {
@@ -886,6 +868,7 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
 @media print {
   :root {
     --bg: #fff;
+    --card-bg: #fff;
     --grain: none;
     --fg: #1a1a1a;
     --muted: #444;

@@ -277,11 +277,9 @@ console.log(
   function open(trigger) {
     lastTrigger = trigger;
     current = pairOf(trigger);
-    var thumbImg = trigger.querySelector('img');
-    img.alt = thumbImg ? thumbImg.alt : '';
+    img.alt = trigger.getAttribute('data-zoom-alt') || '';
     img.src = srcFor(current);
-    var url = trigger.querySelector('.browser-url');
-    box.querySelector('.browser-url').textContent = url ? url.textContent : '';
+    box.querySelector('.browser-url').textContent = trigger.getAttribute('data-zoom-url') || '';
     box.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
     // Duplicate entry so the back button/swipe closes the overlay instead of
@@ -303,7 +301,7 @@ console.log(
     if (lastTrigger) lastTrigger.focus();
   }
 
-  document.querySelectorAll('a.project-thumb[data-zoom]').forEach(function (t) {
+  document.querySelectorAll('a.project-peek[data-zoom]').forEach(function (t) {
     t.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
