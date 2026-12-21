@@ -49,6 +49,10 @@
   <meta name="theme-color" content="#1e1c22" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Fetch Lato up front: if it lands after first paint, text re-wraps and
+       the framed cards visibly change size -->
+  <link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EJS062F0ET"></script>
