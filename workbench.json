@@ -1,12 +1,12 @@
 {
-  "site_built": "2026-12-18T22:51:31Z",
+  "site_built": "2026-12-21T01:06:57-06:00",
   "kamirror_updated": "2026-12-14T20:59:42Z",
   "recent_work": [
     {
       "description": "coffee",
       "name": "coffee",
       "url": "https://github.com/ankitsxchdeva/coffee",
-      "committed": "2026-12-21T02:04:11Z"
+      "committed": "2026-12-21T02:47:17Z"
     },
     {
       "description": "self-hosted services running on my home box",
