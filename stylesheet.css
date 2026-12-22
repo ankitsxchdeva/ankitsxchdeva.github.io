@@ -236,6 +236,8 @@ body { animation: fadeIn var(--t-entrance) ease; }
   font-size: 15px;
   line-height: 1.65;
   margin: 0;
+  /* Lato's space is narrow at 15px; nudge it so "build rurvi" doesn't read tight */
+  word-spacing: 0.05em;
 }
 
 /* Bump contact-line link tap targets to clear WCAG 2.5.8 AA (24×24) */
