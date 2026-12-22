@@ -236,7 +236,7 @@ body { animation: fadeIn var(--t-entrance) ease; }
   font-size: 15px;
   line-height: 1.65;
   margin: 0;
-  /* Lato's space is narrow at 15px; nudge it so "build rurvi" doesn't read tight */
+  /* Lato's space is narrow at 15px; nudge it so the affil lines don't read tight */
   word-spacing: 0.05em;
 }
 
