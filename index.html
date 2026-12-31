@@ -68,8 +68,8 @@
   <aside id="kbd-legend" class="kbd-legend" role="note" aria-label="keyboard shortcuts" aria-hidden="true">
     <kbd class="kbd-legend-key">1</kbd> hi
     <span class="kbd-legend-sep">·</span>
-    <kbd class="kbd-legend-key">2</kbd> projects
-    <span class="kbd-legend-sep">·</span>
+    <!-- <kbd class="kbd-legend-key">2</kbd> projects
+    <span class="kbd-legend-sep">·</span> -->
     <!-- <kbd class="kbd-legend-key">3</kbd> music
     <span class="kbd-legend-sep">·</span> -->
     <kbd class="kbd-legend-key">?</kbd> help
@@ -80,7 +80,7 @@
           <!-- Tab navigation -->
           <nav class="tab-nav" aria-label="primary">
             <a href="#home" class="tab-link" data-tab="home" aria-keyshortcuts="1">hi</a>
-            <a href="#projects" class="tab-link" data-tab="projects" aria-keyshortcuts="2">projects</a>
+            <!-- <a href="#projects" class="tab-link" data-tab="projects" aria-keyshortcuts="2">projects</a> -->
             <!-- <a href="#music" class="tab-link" data-tab="music" aria-keyshortcuts="3">music</a> -->
             <!-- <span class="tab-dead">blog <span class="tab-soon">(coming soon!)</span></span> -->
           </nav>
@@ -91,7 +91,7 @@
                   <div class="home-card">
                   <h1 class="name" tabindex="-1">Ankit Sachdeva</h1>
                   <p class="status-line">product engineer <span class="sep">·</span> austin, tx &amp; cupertino, ca</p>
-                  <p class="affil">Currently throwing things at the wall and seeing what sticks</p>
+                  <p class="affil">Currently working on <a href="https://rurvi.com/" target="_blank" rel="noopener">rurvi</a> and <a href="https://listrules.com/" target="_blank" rel="noopener">listrules</a></p>
                   <p class="affil">Previously at <a href="https://www.dynaconnections.com/" target="_blank" rel="noopener">dynaConnections</a>, <a href="https://www.paypal.com/us/home" target="_blank" rel="noopener">PayPal</a>, <a href="https://ridefox.com/" target="_blank" rel="noopener">Fox Factory</a>, <a href="https://tech4good.soe.ucsc.edu/" target="_blank" rel="noopener">Tech4Good</a></p>
                   <p class="contact-line">
                     <a href="mailto:me@ankitsachdeva.com" title="me@ankitsachdeva.com">email</a><button type="button" class="copy-btn" aria-label="copy email address">copy</button> &nbsp;<span class="sep"><span>/</span><span>/</span></span>&nbsp;
@@ -112,7 +112,9 @@
             </div>
           </div>
 
-          <!-- Projects tab: one hairline list, ordered by weight, not date.
+          <!-- Projects tab (hidden: nav link, legend key and '2' shortcut are
+               commented out; uncomment those three to restore).
+               One hairline list, ordered by weight, not date.
                The thumbnail opens the full screenshot in the lightbox. -->
           <div id="tab-projects" class="tab-panel">
             <h2 class="sr-only" tabindex="-1">projects</h2>

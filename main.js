@@ -132,7 +132,7 @@ console.log(
 
 // Keyboard tab shortcuts (1–2) + legend toggle (?)
 (function () {
-  var map = { '1': 'home', '2': 'projects' }; // '3': 'music' — parked with the music tab
+  var map = { '1': 'home' }; // '2': 'projects', '3': 'music' — both hidden for now
   var legend = document.getElementById('kbd-legend');
 
   function showLegend() {
