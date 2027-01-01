@@ -158,24 +158,18 @@ img.circle { border-radius: 50%; }
 }
 
 /* ─── Links ──────────────────────────────────────────────────────────────── */
+/* Links: a hairline underline sits under every link, invisible at rest,
+   and fades in on hover. Color only, on the one clock; nothing moves. */
 a {
   color: var(--link);
-  text-decoration: none;
-  transition: color var(--t);
+  text-decoration: underline 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: color var(--t), text-decoration-color var(--t);
 }
 a:hover {
   color: var(--link-hover);
-  text-decoration: none;
-  padding-bottom: 2px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='4'%3E%3Cpath d='M0 2 A3 2 0 0 1 6 2 A3 2 0 0 0 12 2' stroke='currentColor' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
-  background-size: 12px 4px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  animation: squiggle 0.3s linear infinite;
-}
-@keyframes squiggle {
-  from { background-position: 0 100%; }
-  to   { background-position: 12px 100%; }
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 /* One ring for everything, offset, softly squared */
 :focus-visible {
@@ -373,8 +367,7 @@ a:focus .link-hint {
 }
 .tab-nav a:hover {
   color: var(--fg);
-  background-image: none;
-  padding-bottom: 0.5em;
+  text-decoration: none;
 }
 .tab-nav a:hover::after,
 .tab-nav a.active::after { transform: scaleX(1); }
@@ -531,7 +524,7 @@ html:not(.js) .tab-nav { display: none; }
 .project-row:last-child { border-bottom: 0; }
 .project-row .project-title { margin: 0; }
 /* The preview is a block image link: the border is its hover cue, not the
-   text-link squiggle */
+   text-link underline */
 .project-peek {
   display: block;
   margin-top: 0.35em;
@@ -542,8 +535,6 @@ html:not(.js) .tab-nav { display: none; }
   transition: border-color var(--t);
 }
 .project-peek:hover {
-  background-image: none;
-  padding-bottom: 0;
   border-color: var(--link-hover);
 }
 .project-peek img { display: block; width: 100%; height: auto; }
