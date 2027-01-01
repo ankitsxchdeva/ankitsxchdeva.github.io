@@ -78,8 +78,10 @@
   <main id="main">
   <div class="main-wrapper">
 
-          <!-- Tab navigation -->
-          <nav class="tab-nav" aria-label="primary">
+          <!-- Tab navigation: hidden while home is the only tab (main.js reads
+               the valid tabs from these links, so the nav stays in the DOM).
+               Remove `hidden` when a second tab comes back. -->
+          <nav class="tab-nav" aria-label="primary" hidden>
             <a href="#home" class="tab-link" data-tab="home" aria-keyshortcuts="1">hi</a>
             <!-- <a href="#projects" class="tab-link" data-tab="projects" aria-keyshortcuts="2">projects</a> -->
             <!-- <a href="#music" class="tab-link" data-tab="music" aria-keyshortcuts="3">music</a> -->
@@ -92,7 +94,7 @@
                   <section class="hero">
                   <p class="kicker">product engineer <span class="sep">·</span> austin, tx</p>
                   <h1 class="name" tabindex="-1">Ankit Sachdeva</h1>
-                  <p class="sub">Currently building <a href="https://rurvi.com/" target="_blank" rel="noopener">rurvi</a> and <a href="https://listrules.com/" target="_blank" rel="noopener">listrules</a>. Previously at <a href="https://www.dynaconnections.com/" target="_blank" rel="noopener">dynaConnections</a>, <a href="https://www.paypal.com/us/home" target="_blank" rel="noopener">PayPal</a>, <a href="https://ridefox.com/" target="_blank" rel="noopener">Fox Factory</a> and <a href="https://tech4good.soe.ucsc.edu/" target="_blank" rel="noopener">Tech4Good</a>.</p>
+                  <p class="sub">Currently building <a href="https://rurvi.com/" target="_blank" rel="noopener">rurvi</a> and <a href="https://listrules.com/" target="_blank" rel="noopener">listrules</a>.<br>Previously at <a href="https://www.dynaconnections.com/" target="_blank" rel="noopener">dynaConnections</a>, <a href="https://www.paypal.com/us/home" target="_blank" rel="noopener">PayPal</a>, <a href="https://ridefox.com/" target="_blank" rel="noopener">Fox Factory</a> and <a href="https://tech4good.soe.ucsc.edu/" target="_blank" rel="noopener">Tech4Good</a>.</p>
                   <p class="contact-line">
                     <a href="mailto:me@ankitsachdeva.com" title="me@ankitsachdeva.com">email</a><button type="button" class="copy-btn" aria-label="copy email address">copy</button> &nbsp;<span class="sep"><span>/</span><span>/</span></span>&nbsp;
                     <a href="https://ankitsachdeva.com/resume/Ankit_Sachdeva_Resume.pdf" target="_blank" rel="noopener">resume <span class="link-hint">pdf</span></a> &nbsp;<span class="sep"><span>/</span><span>/</span></span>&nbsp;
