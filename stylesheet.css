@@ -1,41 +1,12 @@
 /* ─── Fonts ──────────────────────────────────────────────────────────────── */
-/* Lato (self-hosted, Latin subsets) — the one family. Mono is the system
-   stack, earned only for data, ids, and kbd hints. (Quiet Workshop §2) */
-/* latin-ext */
+/* Hanken Grotesk (SIL OFL, fonts/OFL-hanken-grotesk.txt): the studio-lane
+   family, shared with rurvi and listrules. Variable 300–500, latin subset. */
 @font-face {
-  font-family: 'Lato';
+  font-family: 'Hanken Grotesk';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 500;
   font-display: swap;
-  src: local('Lato Regular'), local('Lato-Regular'), url('fonts/lato-400-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local('Lato Regular'), local('Lato-Regular'), url('fonts/lato-400-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local('Lato Bold'), local('Lato-Bold'), url('fonts/lato-700-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local('Lato Bold'), local('Lato-Bold'), url('fonts/lato-700-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url(fonts/hanken-grotesk-latin.woff2) format('woff2');
 }
 
 /* ─── Theme ──────────────────────────────────────────────────────────────── */
@@ -60,6 +31,18 @@
   --t-underline: 250ms ease;
   --t-entrance: 450ms;
   --dim: 0.75;
+  /* Studio lane (DESIGN.md §4): one family, four sizes */
+  --font: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-display: clamp(40px, 6.4vw, 84px);
+  --t-large: clamp(20px, 1.9vw, 24px);
+  --t-body: 17px;
+  --t-small: 14px;
+  /* Two static washes in the family's own inks: wisteria off the top right,
+     coral off the bottom left */
+  --wash-a: radial-gradient(60% 75% at 104% 20% in oklab,
+    oklch(72% 0.09 290 / 0.34) 0%, oklch(80% 0.06 290 / 0.16) 38%, transparent 80%);
+  --wash-b: radial-gradient(65% 80% at -6% 96% in oklab,
+    oklch(72% 0.11 35 / 0.26) 0%, oklch(82% 0.07 35 / 0.12) 38%, transparent 80%);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -73,18 +56,40 @@
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.89 0 0 0 0 0.96 0 0 0 0.36 -0.155'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     --card-glow: 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent);
     --card-bg: #29262f;
+    --wash-a: radial-gradient(60% 75% at 104% 20% in oklab,
+      oklch(45% 0.13 295 / 0.5) 0%, oklch(36% 0.1 295 / 0.26) 38%, transparent 80%);
+    --wash-b: radial-gradient(65% 80% at -6% 96% in oklab,
+      oklch(62% 0.12 35 / 0.3) 0%, oklch(48% 0.09 35 / 0.14) 38%, transparent 80%);
   }
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
 html { background: var(--grain) var(--bg); color: var(--fg); }
-body { background: none; color: var(--fg); }
+body {
+  background: none;
+  color: var(--fg);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The two washes: fixed to the viewport behind all content, never moving */
+.wash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.wash-a { background: var(--wash-a); }
+.wash-b { background: var(--wash-b); }
 
 /* Skip-to-content link: hidden until keyboard-focused */
 .skip-link {
   position: absolute;
   left: 0.5em;
-  top: -3em;
+  top: -5em;
   padding: 0.5em 0.75em;
   background: var(--bg);
   color: var(--link);
@@ -102,69 +107,48 @@ body { background: none; color: var(--fg); }
 }
 
 body, p {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
   line-height: 1.65;
 }
 
 p { margin: 0 0 1em 0; }
 
+/* ─── Hero (studio lane) ─────────────────────────────────────────────────── */
+.hero { padding-top: clamp(48px, 12vh, 136px); }
+.kicker {
+  font-size: var(--t-small);
+  color: var(--muted);
+  margin: 0 0 18px;
+}
 .name {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
-  margin: 0 0 0.25em;
+  font-family: var(--font);
+  font-size: var(--t-display);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 17ch;
+  margin: 0;
+  text-wrap: balance;
 }
 /* The h1 receives programmatic focus (tabindex=-1) for a11y; keep the UA
    ring off it — it's a focus target, not an interactive element */
 .name:focus { outline: none; }
-
-/* One quiet card around the whole intro: the hairline starts grey and the
-   coral ink sweeps around it clockwise once, at an even pace, then stays
-   lit, with a faint halo in the same ink fading in once the sweep closes. */
-@property --card-sweep {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-.home-card {
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 1.75em;
-  background:
-    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    conic-gradient(from -90deg,
-      var(--accent) var(--card-sweep),
-      var(--border) var(--card-sweep)) border-box;
-  box-shadow: var(--card-glow);
-  animation:
-    card-sweep 0.7s linear forwards,
-    card-glow var(--t-entrance) ease-out 0.7s backwards;
-}
-@keyframes card-glow {
-  from { box-shadow: 0 0 0 transparent; }
-}
-@keyframes card-sweep {
-  from { --card-sweep: 0deg; }
-  to   { --card-sweep: 360deg; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-card {
-    animation: none;
-    background: var(--card-bg);
-    border-color: var(--accent);
-  }
-}
-
-/* Quiet status line under the name: muted meta tier, not a badge. It closes
-   the name pair, so it carries the gap before the affiliation lines. */
-.status-line {
-  font-size: 12px;
+.sub {
+  font-size: var(--t-body);
+  line-height: 1.6;
   color: var(--muted);
-  margin: 0 0 1.75em;
+  max-width: 44ch;
+  margin: 24px 0 0;
+  text-wrap: pretty;
 }
+
+/* Entrance: the hero's lines rise 14px and fade in, 70ms apart */
+.hero > * { animation: rise var(--t-entrance) cubic-bezier(0.25, 1, 0.5, 1) backwards; }
+.hero > :nth-child(2) { animation-delay: 70ms; }
+.hero > :nth-child(3) { animation-delay: 140ms; }
+.hero > :nth-child(4) { animation-delay: 210ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
 img.circle { border-radius: 50%; }
 
@@ -219,15 +203,14 @@ body { animation: fadeIn var(--t-entrance) ease; }
 /* ─── Layout ─────────────────────────────────────────────────────────────── */
 .main-wrapper {
   width: 100%;
-  max-width: 960px;
+  max-width: 1240px;
   margin: 0 auto;
+  padding: 0 max(6vw, 20px);
+  box-sizing: border-box;
 }
 
-/* Home column: same 744px measure as the other tabs */
-.bio-cell {
-  max-width: 744px;
-  padding: 0 1.5%;
-}
+/* Home column */
+.bio-cell { max-width: 1240px; }
 
 .centered { text-align: center; }
 
@@ -236,7 +219,6 @@ body { animation: fadeIn var(--t-entrance) ease; }
   font-size: 15px;
   line-height: 1.65;
   margin: 0;
-  /* Lato's space is narrow at 15px; nudge it so the affil lines don't read tight */
   word-spacing: 0.05em;
 }
 
@@ -249,7 +231,8 @@ body { animation: fadeIn var(--t-entrance) ease; }
 /* Quiet anchor for the one conversion action: breathing room only, no CTA
    button (explicit non-goal), color still carries the links. */
 .contact-line {
-  margin-top: 1.75em;
+  font-size: var(--t-small);
+  margin-top: 40px;
   margin-bottom: 0;
 }
 
@@ -322,7 +305,6 @@ body { animation: fadeIn var(--t-entrance) ease; }
 
 /* Once the intro has played through, pin every finished state so switching
    tabs (display:none resets CSS animations) never replays the choreography */
-.intro-done .home-card { animation: none; --card-sweep: 360deg; }
 .intro-done .contact-line .sep span { animation: none; color: var(--accent); }
 
 /* Muted-meta-tier hint after a link (e.g. "resume pdf") */
@@ -362,8 +344,9 @@ a:focus .link-hint {
   display: flex;
   flex-wrap: wrap;
   gap: 0;
-  padding: 1.5% 1.5% 0;
-  margin-bottom: 1.75em;
+  align-items: center;
+  height: 72px;
+  margin: 0;
 }
 .tab-nav a {
   position: relative;
@@ -396,22 +379,6 @@ a:focus .link-hint {
 .tab-nav a.active::after { transform: scaleX(1); }
 .tab-nav a.active { color: var(--fg); }
 
-/* Whole-pixel alignment for the home card: its 1px frame must land on whole
-   pixels on all four sides, or scaled displays blur some edges paler than
-   others and the one coral reads as two. Browsers without round() keep the
-   unrounded values above. */
-.main-wrapper { margin-left: round(down, max(0px, (100% - 960px) / 2), 1px); }
-.bio-cell { padding: 0 round(1.5%, 1px); }
-.tab-nav {
-  padding: round(1.5%, 1px) round(1.5%, 1px) 0;
-  margin-bottom: round(1.75em, 1px);
-}
-.home-card { padding: round(1.75em, 1px); }
-.home-card .name { line-height: round(1.2em, 1px); }
-.tab-nav a,
-.home-card p { line-height: round(1.65em, 1px); }
-.home-card .contact-line { margin-top: round(1.75em, 1px); }
-
 /* Placeholder tabs: not links, no hover, no shortcut badge. A visible "soon"
    affix explains them to every input mode (no hover-only tooltip). */
 .tab-dead {
@@ -440,7 +407,7 @@ a:focus .link-hint {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 3px;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-family: var(--font);
   font-size: 12px;
   line-height: 1;
   color: var(--muted);
@@ -837,11 +804,11 @@ summary.embed-header:hover .embed-track-count { color: var(--fg); }
 .blog-figure .dg-line  { stroke: var(--muted); stroke-width: 1.4; fill: none; }
 .blog-figure .dg-dash  { stroke-dasharray: 4 4; }
 .blog-figure .dg-mk    { fill: var(--muted); }
-.blog-figure .dg-title     { fill: var(--fg);    font: 700 18px 'Lato', Verdana, sans-serif; }
-.blog-figure .dg-num       { fill: var(--fg);    font: 700 16px 'Lato', Verdana, sans-serif; }
-.blog-figure .dg-gatetitle { fill: var(--muted); font: 700 16px 'Lato', Verdana, sans-serif; }
-.blog-figure .dg-sub       { fill: var(--muted); font: 400 14px 'Lato', Verdana, sans-serif; }
-.blog-figure .dg-edge      { fill: var(--muted); font: 400 13px 'Lato', Verdana, sans-serif; }
+.blog-figure .dg-title     { fill: var(--fg);    font: 700 18px var(--font); }
+.blog-figure .dg-num       { fill: var(--fg);    font: 700 16px var(--font); }
+.blog-figure .dg-gatetitle { fill: var(--muted); font: 700 16px var(--font); }
+.blog-figure .dg-sub       { fill: var(--muted); font: 400 14px var(--font); }
+.blog-figure .dg-edge      { fill: var(--muted); font: 400 13px var(--font); }
 
 @media (max-width: 600px) {
   .projects { padding: 0.2em 1em; }

@@ -50,8 +50,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- Fetch Lato up front: if it lands after first paint, text re-wraps and
        the framed cards visibly change size -->
-  <link rel="preload" href="fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EJS062F0ET"></script>
@@ -64,6 +63,8 @@
 </head>
 
 <body>
+  <div class="wash wash-a" aria-hidden="true"></div>
+  <div class="wash wash-b" aria-hidden="true"></div>
   <a href="#main" class="skip-link">skip to content</a>
   <aside id="kbd-legend" class="kbd-legend" role="note" aria-label="keyboard shortcuts" aria-hidden="true">
     <kbd class="kbd-legend-key">1</kbd> hi
@@ -88,11 +89,10 @@
           <!-- Home tab -->
           <div id="tab-home" class="tab-panel">
             <div class="bio-cell">
-                  <div class="home-card">
+                  <section class="hero">
+                  <p class="kicker">product engineer <span class="sep">·</span> austin, tx</p>
                   <h1 class="name" tabindex="-1">Ankit Sachdeva</h1>
-                  <p class="status-line">product engineer <span class="sep">·</span> austin, tx</p>
-                  <p class="affil">Currently working on <a href="https://rurvi.com/" target="_blank" rel="noopener">rurvi</a> and <a href="https://listrules.com/" target="_blank" rel="noopener">listrules</a></p>
-                  <p class="affil">Previously at <a href="https://www.dynaconnections.com/" target="_blank" rel="noopener">dynaConnections</a>, <a href="https://www.paypal.com/us/home" target="_blank" rel="noopener">PayPal</a>, <a href="https://ridefox.com/" target="_blank" rel="noopener">Fox Factory</a>, <a href="https://tech4good.soe.ucsc.edu/" target="_blank" rel="noopener">Tech4Good</a></p>
+                  <p class="sub">Currently building <a href="https://rurvi.com/" target="_blank" rel="noopener">rurvi</a> and <a href="https://listrules.com/" target="_blank" rel="noopener">listrules</a>. Previously at <a href="https://www.dynaconnections.com/" target="_blank" rel="noopener">dynaConnections</a>, <a href="https://www.paypal.com/us/home" target="_blank" rel="noopener">PayPal</a>, <a href="https://ridefox.com/" target="_blank" rel="noopener">Fox Factory</a> and <a href="https://tech4good.soe.ucsc.edu/" target="_blank" rel="noopener">Tech4Good</a>.</p>
                   <p class="contact-line">
                     <a href="mailto:me@ankitsachdeva.com" title="me@ankitsachdeva.com">email</a><button type="button" class="copy-btn" aria-label="copy email address">copy</button> &nbsp;<span class="sep"><span>/</span><span>/</span></span>&nbsp;
                     <a href="https://ankitsachdeva.com/resume/Ankit_Sachdeva_Resume.pdf" target="_blank" rel="noopener">resume <span class="link-hint">pdf</span></a> &nbsp;<span class="sep"><span>/</span><span>/</span></span>&nbsp;
@@ -100,7 +100,7 @@
                     <a href="https://www.linkedin.com/in/ankitsxchdeva/" target="_blank" rel="noopener me">linkedin</a>
                     <span class="sr-only" role="status" id="copy-status"></span>
                   </p>
-                  </div>
+                  </section>
                   <!-- Recent work: filled from workbench.json (recent_work) by
                        main.js; stays hidden without JS or if the fetch fails.
                   <section class="work-card" id="recent-work" aria-labelledby="recent-work-head" hidden>
@@ -390,7 +390,7 @@
       <img class="lightbox-img" alt="">
     </div>
   </div>
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 
 </html>

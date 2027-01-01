@@ -353,7 +353,7 @@ console.log(
     if (e.animationName === 'sep-ink' && e.target === last) stamp();
   }
   function onCancel(e) {
-    if (e.animationName === 'card-sweep' || e.animationName === 'sep-ink') stamp();
+    if (e.animationName === 'rise' || e.animationName === 'sep-ink') stamp();
   }
   document.addEventListener('animationend', onEnd);
   document.addEventListener('animationcancel', onCancel);
